@@ -23,13 +23,13 @@ const GameView = ({ onFinish }) => {
   useEffect(() => {
     const botInterval = setInterval(() => {
       setBots(prev => prev.map(bot => {
-        const success = Math.random() > 0.8;
+        const success = Math.random() > 0.7; // Slightly more competitive
         if (success) {
-          return { ...bot, pos: Math.min(finishLine, bot.pos + Math.floor(Math.random() * 2) + 1) };
+          return { ...bot, pos: Math.min(finishLine, bot.pos + Math.floor(Math.random() * 3) + 2) };
         }
         return bot;
       }));
-    }, 3000);
+    }, 2500);
     return () => clearInterval(botInterval);
   }, []);
 
@@ -109,7 +109,7 @@ const GameView = ({ onFinish }) => {
 
       if (isValidCondition) {
         const weight = calculateWeight(word);
-        const advance = 3;
+        const advance = 5;
 
         setPlayerPos(prev => Math.min(finishLine, prev + advance));
         setTotalScore(prev => prev + weight);

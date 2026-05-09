@@ -29,7 +29,7 @@ export const CONDITIONS = [
   },
   {
     id: "even_sum",
-    label: "Even total weight",
+    label: "The word weight is an even number",
     validate: (word) => calculateWeight(word) % 2 === 0,
   },
   {
